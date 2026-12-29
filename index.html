@@ -691,9 +691,9 @@ function frame(dt){time+=dt;
  if(opening)lid.rotation.x=Math.max(-1.9,lid.rotation.x-dt*2);if(trace&&!finger&&playing){const n=trace.pts.length-1,j=Math.min(n,trace.i+Math.floor((time*14)%24)),[a,b]=screen(trace.pts[j]);hand.style.display='block';hand.style.left=a+'px';hand.style.top=b+'px'}else hand.style.display='none';const show=!!goal;ring.visible=arrow.visible=!!show;if(show){const s=S[goal];ring.position.set(s.x,.3,s.z);ring.scale.setScalar(1+Math.sin(time*5)*.1);arrow.position.set(s.x,9.6+Math.sin(time*5)*.6,s.z);arrow.scale.setScalar(1.5)}
  /* fit all places on screen whatever its shape */
  const t=Math.tan(camera.fov*Math.PI/360),wide=(Math.max(...xs)-Math.min(...xs))+12,deep=(Math.max(...zs)-Math.min(...zs))+16;
- const under=picking?$('bar').offsetHeight:0;if(under)camera.setViewOffset(innerWidth,innerHeight,0,under/2-30,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();
+ const under=picking||trace?$('bar').offsetHeight:0;if(under)camera.setViewOffset(innerWidth,innerHeight,0,under/2-30,innerWidth,innerHeight);else if(camera.view&&camera.view.enabled)camera.clearViewOffset();
  const far=Math.max(wide/2/t/camera.aspect,deep*.8/2/t)*(under?Math.min(1.7,innerHeight/Math.max(1,innerHeight-under-90)):1);
- const tf=trace?Math.max(trace.w/2/t/camera.aspect,trace.h*.95/2/t):0;const tl=trace?trace.mid:close?hero.position.clone().setY(1.5):mid,te=trace?tl.clone().add(new V(0,tf*1.02,tf*.5)):close?tl.clone().add(new V(0,13,camera.aspect<1?27:19)):mid.clone().add(new V(0,far*.82,far*.62));
+ const tf=trace?Math.max(trace.w/2/t/camera.aspect,trace.h*.95/2/t)*Math.min(1.8,innerHeight/Math.max(1,innerHeight-under-150)):0;const tl=trace?trace.mid:close?hero.position.clone().setY(1.5):mid,te=trace?tl.clone().add(new V(0,tf*1.02,tf*.5)):close?tl.clone().add(new V(0,13,camera.aspect<1?27:19)):mid.clone().add(new V(0,far*.82,far*.62));
  const k=Math.min(1,dt*2.6);look.lerp(tl,k);eye.lerp(te,k);camera.position.copy(eye);camera.lookAt(look);
  for(const id in labels){const s=(close?6:Math.max(6,camera.position.distanceTo(labels[id].position)*(camera.aspect<1?.1:.095)));const k2=!close&&id===goal?1.35:!close&&camera.aspect<1?.75:1;labels[id].scale.set(s*k2,s*k2*.293,1);labels[id].renderOrder=id===goal?7:5;labels[id].center.set(.5,!close&&id===goal?-.9:.5)}
  renderer.render(scene,camera)}
